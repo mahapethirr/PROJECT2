@@ -1,0 +1,44 @@
+name: Build Docker Image
+
+on:
+  push:
+    branches: [ main, feature/dev1-update ]
+  pull_request:
+    branches: [ main, feature/dev1-update ]
+
+jobs:
+  build:
+    runs-on: self-hosted
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Docker
+      run: docker --version
+    
+    - name: Build Docker image
+      run: |
+        cd ${{ github.workspace }}
+        docker build -t project2-web:${{ github.sha }} .
+    
+    - name: List Docker images
+      run: docker images | grep project2-web
+    
+    - name: Run Docker containers
+      run: |
+        cd ${{ github.workspace }}
+        docker-compose up -d
+        sleep 10
+    
+    - name: Check container status
+      run: docker-compose ps
+    
+    - name: Test web server response
+      run: |
+        $response = Invoke-WebRequest http://localhost:8080/ -UseBasicParsing
+        if ($response.StatusCode -eq 200) {
+          Write-Host "✓ Web server is responding"
+        } else {
+          Write-Host "✗ Web server returned status $($response.StatusCode)"
+          exit 1
+        }

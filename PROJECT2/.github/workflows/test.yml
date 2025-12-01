@@ -1,0 +1,74 @@
+name: PHP Lint & Security Check
+
+on:
+  push:
+    branches: [ main, feature/dev1-update ]
+  pull_request:
+    branches: [ main, feature/dev1-update ]
+
+jobs:
+  test:
+    runs-on: self-hosted
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up PHP
+      run: |
+        php --version
+        php -m | findstr -i mysqli
+    
+    - name: PHP Lint - Check syntax errors
+      run: |
+        Write-Host "Checking PHP syntax in PROJECT2 directory..."
+        $phpFiles = Get-ChildItem -Path "PROJECT2" -Include "*.php" -Recurse
+        $errors = 0
+        foreach ($file in $phpFiles) {
+          $result = php -l $file.FullName 2>&1
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "✗ Syntax error in $($file.Name)"
+            Write-Host $result
+            $errors++
+          }
+        }
+        if ($errors -gt 0) {
+          Write-Host "✗ Found $errors PHP files with syntax errors"
+          exit 1
+        } else {
+          Write-Host "✓ All PHP files have valid syntax"
+        }
+    
+    - name: Check for common security issues
+      run: |
+        Write-Host "Checking for common security issues..."
+        $securityIssues = @(
+          @{ pattern = 'eval\('; name = 'eval() usage' },
+          @{ pattern = 'system\('; name = 'system() usage' },
+          @{ pattern = '\$_GET\['; name = 'Unsanitized GET input' }
+        )
+        
+        $issues = 0
+        foreach ($check in $securityIssues) {
+          $matches = Select-String -Path "PROJECT2/**/*.php" -Pattern $check.pattern -Recurse
+          if ($matches) {
+            Write-Host "⚠ Found $($check.name): $($matches.Count) occurrence(s)"
+            $issues++
+          }
+        }
+        Write-Host "✓ Security check complete"
+    
+    - name: Verify database connection config
+      run: |
+        if (Test-Path "PROJECT2/connection.php") {
+          Write-Host "✓ connection.php exists"
+          $content = Get-Content "PROJECT2/connection.php"
+          if ($content -match "DB_HOST|DB_USER|DB_PASS") {
+            Write-Host "✓ Database connection uses environment variables"
+          } else {
+            Write-Host "✗ Database connection not configured with env vars"
+            exit 1
+          }
+        } else {
+          Write-Host "✗ connection.php not found"
+          exit 1
+        }

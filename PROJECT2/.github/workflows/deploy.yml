@@ -1,0 +1,81 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Stop existing containers
+      run: |
+        Write-Host "Stopping Docker containers..."
+        cd PROJECT2
+        docker-compose down || Write-Host "No containers running"
+    
+    - name: Pull latest code
+      run: |
+        git fetch origin
+        git reset --hard origin/${{ github.ref_name }}
+    
+    - name: Build Docker image
+      run: |
+        Write-Host "Building Docker image..."
+        cd PROJECT2
+        docker build -t project2-web:latest .
+    
+    - name: Start containers
+      run: |
+        Write-Host "Starting Docker containers..."
+        cd PROJECT2
+        docker-compose up -d
+        Start-Sleep -Seconds 10
+    
+    - name: Verify deployment
+      run: |
+        Write-Host "Verifying deployment..."
+        $maxRetries = 10
+        $retryCount = 0
+        
+        while ($retryCount -lt $maxRetries) {
+          try {
+            $response = Invoke-WebRequest http://localhost:8080/ -UseBasicParsing -ErrorAction Stop
+            if ($response.StatusCode -eq 200) {
+              Write-Host "✓ Deployment successful - web server is responding"
+              exit 0
+            }
+          } catch {
+            $retryCount++
+            if ($retryCount -lt $maxRetries) {
+              Write-Host "Attempt $retryCount/$maxRetries - Waiting for server..."
+              Start-Sleep -Seconds 3
+            }
+          }
+        }
+        
+        Write-Host "✗ Deployment failed - web server not responding"
+        exit 1
+    
+    - name: Check container health
+      run: |
+        Write-Host "Container status:"
+        docker-compose ps
+        
+        Write-Host ""
+        Write-Host "Web container logs (last 20 lines):"
+        docker-compose logs --tail=20 web
+    
+    - name: Notify deployment status
+      if: always()
+      run: |
+        if ($LASTEXITCODE -eq 0) {
+          Write-Host "✓ Deployment completed successfully"
+        } else {
+          Write-Host "✗ Deployment failed"
+          exit 1
+        }
