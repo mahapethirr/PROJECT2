@@ -1,0 +1,66 @@
+# GitHub Actions Runner (large binaries)
+actions-runner/externals/
+actions-runner/*.zip
+actions-runner/bin/
+actions-runner/_diag/
+actions-runner/config.json
+actions-runner/.credentials
+actions-runner/.credentials_rsaparams
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# PHP/Composer
+vendor/
+composer.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Docker
+.dockerignore
+
+# Database
+*.sql
+!si_crud.sql
+.env
+.env.local
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+php-server.log
+php-server.err
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Build artifacts
+dist/
+build/
+out/
+
+# Cache
+.cache/
+__pycache__/
+*.pyc
+
+# XAMPP/Local development
+config.local.php
+/html/
+
+# Session files
+sessions/
