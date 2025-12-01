@@ -1,16 +1,16 @@
 <?php
 // Menghubungkan file ini dengan database
 // connection.php berisi konfigurasi koneksi ke MySQL (host, user, password, database)
-include '../../connection.php';
+include_once __DIR__ . '/../../connection.php';
 
 // Mengecek apakah parameter 'id' dikirim melalui URL (GET)
 if (isset($_GET['id'])) {
     // Mengubah nilai id menjadi integer untuk menghindari injeksi SQL (keamanan)
     $id = intval($_GET['id']);
 
-    // Menjalankan perintah SQL untuk menghapus data user berdasarkan id_user
+    // Menjalankan perintah SQL untuk menghapus data user berdasarkan id_users
     // Baris ini akan menghapus 1 data user dari tabel 'users'
-    $conn->query("DELETE FROM users WHERE id_user = $id");
+    $conn->query("DELETE FROM users WHERE id_users = $id");
 }
 
 // Setelah proses hapus selesai, arahkan kembali ke halaman manajemen user

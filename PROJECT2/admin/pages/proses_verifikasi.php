@@ -1,6 +1,6 @@
 <?php
 // Menghubungkan file ini dengan database melalui connection.php
-include '../../connection.php';
+include_once __DIR__ . '/../../connection.php';
 
 // =======================================================
 // AMBIL & SANITASI INPUT
@@ -30,8 +30,8 @@ if ($id_user <= 0 || !in_array($status, $allowed_status)) {
 // EKSEKUSI QUERY MENGGUNAKAN PREPARED STATEMENT (ANTI SQL INJECTION)
 // =======================================================
 
-// Siapkan query untuk memperbarui kolom status_user berdasarkan id_user
-$stmt = $conn->prepare("UPDATE users SET status_user = ? WHERE id_user = ?");
+// Siapkan query untuk memperbarui kolom status_user berdasarkan id_users
+$stmt = $conn->prepare("UPDATE users SET status_user = ? WHERE id_users = ?");
 
 // Jika query gagal disiapkan, tampilkan pesan error
 if (!$stmt) {

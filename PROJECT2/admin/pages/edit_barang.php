@@ -1,5 +1,5 @@
 <?php
-include '../connection.php'; // koneksi database
+include '../../connection.php'; // koneksi database
 
 // Pastikan ada ID di URL
 if (!isset($_GET['id'])) {

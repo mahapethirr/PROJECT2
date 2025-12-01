@@ -1,5 +1,5 @@
 <?php
-include '../connection.php'; // Menghubungkan file ini dengan database melalui file connection.php
+include '../../connection.php'; // Menghubungkan file ini dengan database melalui file connection.php
 
 // Mengecek apakah parameter ID dikirim melalui URL
 if (!isset($_GET['id']) || empty($_GET['id'])) {
@@ -11,7 +11,7 @@ if (!isset($_GET['id']) || empty($_GET['id'])) {
 $id_user = intval($_GET['id']); // Mengubah ID menjadi integer untuk keamanan (hindari SQL Injection)
 
 // Mengambil data user berdasarkan ID
-$result = $conn->query("SELECT * FROM users WHERE id_user = $id_user");
+$result = $conn->query("SELECT * FROM users WHERE id_users = $id_user");
 
 // Jika data user tidak ditemukan
 if ($result->num_rows == 0) {
@@ -36,7 +36,7 @@ $data = $result->fetch_assoc(); // Mengambil hasil query sebagai array asosiatif
                 <form class="form form-horizontal" action="pages/proses_edit_user.php" method="POST">
 
                     <!-- Hidden input untuk menyimpan ID user -->
-                    <input type="hidden" name="id_user" value="<?= htmlspecialchars($data['id_user']); ?>">
+                    <input type="hidden" name="id_user" value="<?= htmlspecialchars($data['id_users']); ?>">
 
                     <div class="form-body">
                         <div class="row align-items-center">

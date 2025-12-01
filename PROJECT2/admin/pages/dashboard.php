@@ -1,6 +1,6 @@
 <?php
 // Menghubungkan ke database
-include '../connection.php'; // pastikan path file koneksi sesuai dengan struktur folder
+include_once __DIR__ . '/../../connection.php'; // pastikan path file koneksi sesuai dengan struktur folder
 
 // ------------------------------------------------------
 // Bagian ini digunakan untuk menghitung jumlah user

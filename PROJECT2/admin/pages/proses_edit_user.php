@@ -1,6 +1,6 @@
 <?php
 // Menghubungkan file ke database
-include '../../connection.php';
+include_once __DIR__ . '/../../connection.php';
 
 // Mengecek apakah request datang dari method POST (form submit)
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -25,12 +25,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
         // Query update dengan mengganti password
-        $stmt = $conn->prepare("UPDATE users SET nama_pengguna=?, username=?, password=?, role=? WHERE id_user=?");
+        $stmt = $conn->prepare("UPDATE users SET nama_pengguna=?, username=?, password=?, role=? WHERE id_users=?");
         // Mengikat parameter ke statement (mencegah SQL Injection)
         $stmt->bind_param("ssssi", $nama_pengguna, $username, $hashed_password, $role, $id_user);
     } else {
         // Jika password tidak diisi, update data tanpa mengganti password
-        $stmt = $conn->prepare("UPDATE users SET nama_pengguna=?, username=?, role=? WHERE id_user=?");
+        $stmt = $conn->prepare("UPDATE users SET nama_pengguna=?, username=?, role=? WHERE id_users=?");
         $stmt->bind_param("sssi", $nama_pengguna, $username, $role, $id_user);
     }
 

@@ -94,8 +94,8 @@
                         <a href="index.php?page=data_barang" class="submenu-link">Daftar Barang</a>
                     </li>
                     
-                    <li class="submenu-item">
-                        <a href="#" class="submenu-link">Kategori Barang</a>
+                    <li class="submenu-item <?= ($_GET['page'] ?? '') == 'kategori_barang' ? 'active' : '' ?>">
+                        <a href="index.php?page=kategori_barang" class="submenu-link">Kategori Barang</a>
                     </li>
 
                     <li class="submenu-item <?= ($_GET['page'] ?? '') == 'kondisi_barang' ? 'active' : '' ?>">
@@ -104,7 +104,7 @@
                 </ul>
             </li>
                         <li class="sidebar-item">
-                            <a class="sidebar-link" href="data_pelanggan.php">
+                            <a class="sidebar-link" href="index.php?page=data_pelanggan">
 
                                 <i class="bi bi-box"></i> <span>Data Pelanggan</span>
                             </a>

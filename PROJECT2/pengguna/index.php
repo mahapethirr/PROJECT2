@@ -15,8 +15,26 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] != 'pengguna') {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ensure bootstrap containers don't constrain full-bleed hero */
+        .container, .container-fluid {
+            max-width: 100% !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
         .warna {
             background-color: #007BFF; /* Warna biru */
+            min-height: 100vh; /* make hero area fill viewport */
+            padding: 0; /* let content reach edges */
+            overflow: hidden;
+            position: relative;
+            width: 100vw;
         }
 
         .btn-primary {
@@ -63,10 +81,59 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] != 'pengguna') {
         }
 
         /* Gaya carousel */
+        .row.fade-in {
+            display: flex;
+            align-items: stretch; /* make columns equal height */
+        }
+
+        /* Make carousel and its images fill the viewport height and cover */
+        .carousel, .carousel-inner, .carousel-item {
+            height: 100vh;
+            width: 100%;
+        }
+
         .carousel-item img {
             width: 100%;
-            height: 500px;
+            height: 100vh;
             object-fit: cover;
+            display: block;
+        }
+
+        /* Column sizing to make left fixed-ish and right fill remaining width */
+        .row.fade-in {
+            display: flex;
+            align-items: stretch;
+            position: relative; /* allow absolute positioned right column */
+        }
+
+        .col-left {
+            flex: 0 0 40%;
+            max-width: 40%;
+            padding-left: 40px;
+            padding-right: 40px;
+            box-sizing: border-box;
+            background-color: #007BFF; /* keep solid blue panel */
+            position: relative;
+            z-index: 2; /* sit above the image */
+            min-height: 100vh;
+        }
+
+        .col-right {
+            position: absolute;
+            top: 0;
+            left: 40%; /* start where the left panel ends */
+            right: 0;   /* stretch to the right edge */
+            height: 100vh;
+            padding: 0;
+            box-sizing: border-box;
+            z-index: 1;
+        }
+
+        /* Ensure any helper image class doesn't limit the hero image */
+        .image-larger {
+            width: 100% !important;
+            height: 100vh !important;
+            object-fit: cover !important;
         }
 
         /* Produk Grid dengan border */
@@ -148,6 +215,10 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] != 'pengguna') {
 
     </style>
 <body class="bg-light">
+    <?php 
+  // Update kecil dari Developer 1 (untuk keperluan Pull Request)
+    ?>
+    <main class="d-flex align-items-center min-vh-100 py-3 py-md-0">
 
     <div class="container-fluid warna">
         <!-- Navbar -->
@@ -167,13 +238,13 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] != 'pengguna') {
                             <a class="nav-link active" aria-current="page" href="#">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="product.html">Product</a>
+                            <a class="nav-link" href="/product.html">Product</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="about.html">About us</a>
+                            <a class="nav-link" href="/about.html">About us</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="contact.html">Contact</a>
+                            <a class="nav-link" href="/contact.html">Contact</a>
                         </li>
                     </ul>
                 </div>
@@ -184,7 +255,7 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] != 'pengguna') {
         <div class="row">
             <div class="row fade-in">
             <!-- Bagian Teks -->
-            <div class="col-lg-6 col-md-6 text-white py-5 px-4">
+            <div class="col-lg-6 col-md-12 text-white py-5 px-4 col-left">
                 <h1>Selamat datang di web material building :)</h1>
                 <br>
                 <h2>Kami menyediakan barang-barang material yang Anda butuhkan.</h2>
@@ -193,7 +264,7 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] != 'pengguna') {
             </div>
             
             <!-- Bagian Gambar (Carousel) -->
-            <div class="col-lg-6 col-md-6 py-5 text-center">
+            <div class="col-lg-6 col-md-12 py-5 text-center px-0 col-right">
                 <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
                     <div class="carousel-inner">
                         <div class="carousel-item active">
@@ -312,7 +383,7 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] != 'pengguna') {
 </div>
 </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         var myCarousel = document.querySelector('#carouselExample');
         var carousel = new bootstrap.Carousel(myCarousel, {

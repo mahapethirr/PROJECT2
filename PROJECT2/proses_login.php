@@ -19,7 +19,7 @@ if (empty($username) || empty($password)) {
 
 // Menggunakan prepared statement untuk mencegah SQL Injection
 // Query mengambil data user berdasarkan username
-$stmt = $conn->prepare("SELECT id_user, username, password, role, status_user FROM users WHERE username = ?");
+$stmt = $conn->prepare("SELECT id_users, username, password, role, status_user FROM users WHERE username = ?");
 $stmt->bind_param("s", $username); // "s" artinya string
 $stmt->execute();
 $result = $stmt->get_result(); // Menjalankan query dan mengambil hasilnya

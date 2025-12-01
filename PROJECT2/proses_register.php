@@ -18,7 +18,7 @@ if (empty($nama_pengguna) || empty($username) || empty($password)) {
 }
 
 // Mengecek apakah username sudah terdaftar di database
-$stmt = $conn->prepare("SELECT id_user FROM users WHERE username = ?"); // gunakan prepared statement agar aman dari SQL Injection
+$stmt = $conn->prepare("SELECT id_users FROM users WHERE username = ?"); // gunakan prepared statement agar aman dari SQL Injection
 $stmt->bind_param("s", $username); // binding parameter (s = string)
 $stmt->execute(); // eksekusi query
 $stmt->store_result(); // simpan hasil query ke buffer agar bisa dihitung jumlahnya

@@ -1,12 +1,14 @@
 <?php
     // Menentukan informasi server database
-    $host = "localhost";   // Alamat server database (biasanya 'localhost' untuk server lokal)
-    $user = "root";        // Username untuk login ke database MySQL
-    $pass = "";            // Password untuk user database (kosong secara default di XAMPP/Laragon)
-    $db   = "si_crud";     // Nama database yang akan digunakan
+    // Fall back to defaults for local XAMPP if env vars are not set
+    $host = getenv('DB_HOST') ?: 'localhost';
+    $user = getenv('DB_USER') ?: 'root';
+    $pass = getenv('DB_PASS') ?: '';
+    $db   = getenv('DB_NAME') ?: 'si_crud';
+    $port = getenv('DB_PORT') ?: 3306;
 
     // Membuat koneksi ke database menggunakan fungsi mysqli_connect()
-    $conn = mysqli_connect($host, $user, $pass, $db);
+    $conn = mysqli_connect($host, $user, $pass, $db, (int)$port);
     
     // Mengecek apakah koneksi berhasil atau gagal
     if(!$conn){

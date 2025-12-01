@@ -1,5 +1,5 @@
 <?php
-include '../connection.php';
+include_once __DIR__ . '/../../connection.php';
 
 // Tambah pelanggan
 if (isset($_POST['tambah'])) {

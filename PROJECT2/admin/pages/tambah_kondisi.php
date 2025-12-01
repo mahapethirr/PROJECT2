@@ -1,6 +1,6 @@
 <?php
 // Menghubungkan file ini dengan koneksi database
-include '../connection.php';
+include_once __DIR__ . '/../../connection.php';
 
 // Mengecek apakah form dikirim menggunakan metode POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

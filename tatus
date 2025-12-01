@@ -1,0 +1,11 @@
+[33mcommit f84f4aecfaa262f719c90122ab77bd06317e8caf[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/dev1-update[m[33m, [m[1;31morigin/feature/dev1-update[m[33m)[m
+Author: mahapethirr <mahathir.alrantissi@gmail.com>
+Date:   Thu Nov 27 13:23:55 2025 +0700
+
+    Dev1: minor update on index.php
+
+[33mcommit 8cd4708ab142a44b061f6275bda23ea1300818f4[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/feature/login[m[33m, [m[1;32mmain[m[33m, [m[1;32mfeature/login[m[33m)[m
+Author: mahapethirr <mahathir.alrantissi@gmail.com>
+Date:   Thu Nov 27 12:53:42 2025 +0700
+
+    First commit

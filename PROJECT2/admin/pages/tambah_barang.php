@@ -1,5 +1,5 @@
 <?php
-include '../connection.php'; // koneksi ke database
+include_once __DIR__ . '/../../connection.php'; // koneksi ke database
 
 // Proses jika form disubmit
 if (isset($_POST['simpan'])) {

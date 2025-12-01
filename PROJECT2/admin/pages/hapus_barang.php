@@ -1,6 +1,6 @@
 <?php
 // Koneksi ke database
-include '../../connection.php';
+include_once __DIR__ . '/../../connection.php';
 
 // Cek apakah ada parameter 'id' di URL
 if (isset($_GET['id'])) {

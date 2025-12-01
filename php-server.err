@@ -1,0 +1,112 @@
+[Thu Nov 27 17:06:30 2025] PHP 8.5.0 Development Server (http://127.0.0.1:8000) started
+[Thu Nov 27 17:07:28 2025] 127.0.0.1:50995 Accepted
+[Thu Nov 27 17:07:28 2025] 127.0.0.1:50995 [200]: GET /
+[Thu Nov 27 17:07:28 2025] 127.0.0.1:50995 Closing
+[Thu Nov 27 17:08:03 2025] 127.0.0.1:64693 Accepted
+[Thu Nov 27 17:08:03 2025] 127.0.0.1:64693 [200]: GET /
+[Thu Nov 27 17:08:03 2025] 127.0.0.1:64693 Closing
+[Thu Nov 27 17:08:03 2025] 127.0.0.1:53820 Accepted
+[Thu Nov 27 17:08:03 2025] 127.0.0.1:59786 Accepted
+[Thu Nov 27 17:08:03 2025] 127.0.0.1:53820 [200]: GET /assets/images/image.png
+[Thu Nov 27 17:08:03 2025] 127.0.0.1:59786 [200]: GET /assets/css/login.css
+[Thu Nov 27 17:08:03 2025] 127.0.0.1:59786 Closing
+[Thu Nov 27 17:08:03 2025] 127.0.0.1:53820 Closing
+[Thu Nov 27 17:08:03 2025] 127.0.0.1:58709 Accepted
+[Thu Nov 27 17:08:03 2025] 127.0.0.1:58709 [200]: GET /favicon.ico
+[Thu Nov 27 17:08:03 2025] 127.0.0.1:58709 Closing
+[Thu Nov 27 17:08:23 2025] 127.0.0.1:54146 Accepted
+[Thu Nov 27 17:08:23 2025] 127.0.0.1:54146 [200]: GET /register.php - Uncaught Error: Call to undefined function mysqli_connect() in C:\xampp\htdocs\PROJECT2\PROJECT2\connection.php:11
+Stack trace:
+#0 C:\xampp\htdocs\PROJECT2\PROJECT2\register.php(6): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\PROJECT2\PROJECT2\connection.php on line 11
+[Thu Nov 27 17:08:23 2025] 127.0.0.1:54146 Closing
+[Thu Nov 27 17:08:23 2025] 127.0.0.1:58271 Accepted
+[Thu Nov 27 17:08:23 2025] 127.0.0.1:58271 [200]: GET /favicon.ico
+[Thu Nov 27 17:08:23 2025] 127.0.0.1:58271 Closing
+[Thu Nov 27 17:08:26 2025] 127.0.0.1:49241 Accepted
+[Thu Nov 27 17:08:26 2025] 127.0.0.1:49241 [200]: GET /register.php - Uncaught Error: Call to undefined function mysqli_connect() in C:\xampp\htdocs\PROJECT2\PROJECT2\connection.php:11
+Stack trace:
+#0 C:\xampp\htdocs\PROJECT2\PROJECT2\register.php(6): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\PROJECT2\PROJECT2\connection.php on line 11
+[Thu Nov 27 17:08:26 2025] 127.0.0.1:49241 Closing
+[Thu Nov 27 17:08:26 2025] 127.0.0.1:65281 Accepted
+[Thu Nov 27 17:08:26 2025] 127.0.0.1:65281 [200]: GET /favicon.ico
+[Thu Nov 27 17:08:26 2025] 127.0.0.1:65281 Closing
+[Thu Nov 27 17:08:27 2025] 127.0.0.1:56259 Accepted
+[Thu Nov 27 17:08:27 2025] 127.0.0.1:56259 [200]: GET /register.php - Uncaught Error: Call to undefined function mysqli_connect() in C:\xampp\htdocs\PROJECT2\PROJECT2\connection.php:11
+Stack trace:
+#0 C:\xampp\htdocs\PROJECT2\PROJECT2\register.php(6): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\PROJECT2\PROJECT2\connection.php on line 11
+[Thu Nov 27 17:08:27 2025] 127.0.0.1:56259 Closing
+[Thu Nov 27 17:08:27 2025] 127.0.0.1:54196 Accepted
+[Thu Nov 27 17:08:27 2025] 127.0.0.1:54196 [200]: GET /favicon.ico
+[Thu Nov 27 17:08:27 2025] 127.0.0.1:54196 Closing
+[Thu Nov 27 17:08:29 2025] 127.0.0.1:60060 Accepted
+[Thu Nov 27 17:08:29 2025] 127.0.0.1:60060 [200]: GET /
+[Thu Nov 27 17:08:29 2025] 127.0.0.1:60060 Closing
+[Thu Nov 27 17:08:29 2025] 127.0.0.1:55941 Accepted
+[Thu Nov 27 17:08:29 2025] 127.0.0.1:55941 [200]: GET /favicon.ico
+[Thu Nov 27 17:08:29 2025] 127.0.0.1:55941 Closing
+[Thu Nov 27 17:08:31 2025] 127.0.0.1:63969 Accepted
+[Thu Nov 27 17:08:31 2025] 127.0.0.1:63969 [200]: GET /register.php - Uncaught Error: Call to undefined function mysqli_connect() in C:\xampp\htdocs\PROJECT2\PROJECT2\connection.php:11
+Stack trace:
+#0 C:\xampp\htdocs\PROJECT2\PROJECT2\register.php(6): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\PROJECT2\PROJECT2\connection.php on line 11
+[Thu Nov 27 17:08:31 2025] 127.0.0.1:63969 Closing
+[Thu Nov 27 17:08:31 2025] 127.0.0.1:53872 Accepted
+[Thu Nov 27 17:08:31 2025] 127.0.0.1:53872 [200]: GET /favicon.ico
+[Thu Nov 27 17:08:31 2025] 127.0.0.1:53872 Closing
+[Thu Nov 27 17:08:32 2025] 127.0.0.1:57790 Accepted
+[Thu Nov 27 17:08:32 2025] 127.0.0.1:57790 [200]: GET /
+[Thu Nov 27 17:08:32 2025] 127.0.0.1:57790 Closing
+[Thu Nov 27 17:08:33 2025] 127.0.0.1:50318 Accepted
+[Thu Nov 27 17:08:33 2025] 127.0.0.1:50318 [200]: GET /favicon.ico
+[Thu Nov 27 17:08:33 2025] 127.0.0.1:50318 Closing
+[Thu Nov 27 17:17:28 2025] 127.0.0.1:58665 Accepted
+[Thu Nov 27 17:17:28 2025] 127.0.0.1:58665 [200]: GET /
+[Thu Nov 27 17:17:28 2025] 127.0.0.1:58665 Closing
+[Thu Nov 27 17:17:28 2025] 127.0.0.1:62311 Accepted
+[Thu Nov 27 17:17:28 2025] 127.0.0.1:52401 Accepted
+[Thu Nov 27 17:17:28 2025] 127.0.0.1:52401 [200]: GET /assets/css/login.css
+[Thu Nov 27 17:17:28 2025] 127.0.0.1:62311 [200]: GET /assets/images/image.png
+[Thu Nov 27 17:17:28 2025] 127.0.0.1:52401 Closing
+[Thu Nov 27 17:17:28 2025] 127.0.0.1:62311 Closing
+[Thu Nov 27 17:17:28 2025] 127.0.0.1:52398 Accepted
+[Thu Nov 27 17:17:28 2025] 127.0.0.1:52398 [200]: GET /favicon.ico
+[Thu Nov 27 17:17:28 2025] 127.0.0.1:52398 Closing
+[Thu Nov 27 17:17:29 2025] 127.0.0.1:49220 Accepted
+[Thu Nov 27 17:17:29 2025] 127.0.0.1:49220 [200]: GET /register.php - Uncaught Error: Call to undefined function mysqli_connect() in C:\xampp\htdocs\PROJECT2\PROJECT2\connection.php:11
+Stack trace:
+#0 C:\xampp\htdocs\PROJECT2\PROJECT2\register.php(6): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\PROJECT2\PROJECT2\connection.php on line 11
+[Thu Nov 27 17:17:29 2025] 127.0.0.1:49220 Closing
+[Thu Nov 27 17:17:30 2025] 127.0.0.1:59773 Accepted
+[Thu Nov 27 17:17:30 2025] 127.0.0.1:59773 [200]: GET /favicon.ico
+[Thu Nov 27 17:17:30 2025] 127.0.0.1:59773 Closing
+[Thu Nov 27 17:17:36 2025] 127.0.0.1:57097 Accepted
+[Thu Nov 27 17:17:36 2025] 127.0.0.1:57097 [200]: GET /
+[Thu Nov 27 17:17:36 2025] 127.0.0.1:57097 Closing
+[Thu Nov 27 17:17:36 2025] 127.0.0.1:64164 Accepted
+[Thu Nov 27 17:17:36 2025] 127.0.0.1:64164 [200]: GET /favicon.ico
+[Thu Nov 27 17:17:36 2025] 127.0.0.1:64164 Closing
+[Thu Nov 27 17:17:58 2025] 127.0.0.1:49952 Accepted
+[Thu Nov 27 17:17:58 2025] 127.0.0.1:49952 [200]: POST /proses_login.php - Uncaught Error: Call to undefined function mysqli_connect() in C:\xampp\htdocs\PROJECT2\PROJECT2\connection.php:11
+Stack trace:
+#0 C:\xampp\htdocs\PROJECT2\PROJECT2\proses_login.php(6): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\PROJECT2\PROJECT2\connection.php on line 11
+[Thu Nov 27 17:17:58 2025] 127.0.0.1:49952 Closing
+[Thu Nov 27 17:17:58 2025] 127.0.0.1:60173 Accepted
+[Thu Nov 27 17:17:58 2025] 127.0.0.1:60173 [200]: GET /favicon.ico
+[Thu Nov 27 17:17:58 2025] 127.0.0.1:60173 Closing
+[Thu Nov 27 17:18:09 2025] 127.0.0.1:58480 Accepted
+[Thu Nov 27 17:18:09 2025] 127.0.0.1:58480 [200]: GET /
+[Thu Nov 27 17:18:09 2025] 127.0.0.1:58480 Closing
+[Thu Nov 27 17:18:09 2025] 127.0.0.1:62511 Accepted
+[Thu Nov 27 17:18:09 2025] 127.0.0.1:62511 [200]: GET /favicon.ico
+[Thu Nov 27 17:18:10 2025] 127.0.0.1:62511 Closing

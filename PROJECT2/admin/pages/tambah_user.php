@@ -1,7 +1,7 @@
 <?php
 // Mengimpor (menyertakan) file koneksi ke database
 // Agar halaman ini bisa terhubung dengan database MySQL
-include '../connection.php';
+include_once __DIR__ . '/../../connection.php';
 ?>
 
 <!-- Bagian layout menggunakan Bootstrap grid system -->

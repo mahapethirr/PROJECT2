@@ -1,6 +1,6 @@
 <?php
 // Menghubungkan file ini dengan database melalui connection.php
-include '../connection.php';
+include_once __DIR__ . '/../../connection.php';
 ?>
 
 <div class="page-heading mb-4">

@@ -1,6 +1,6 @@
 <?php
 // Menghubungkan file ini dengan file koneksi database
-include '../connection.php';
+include_once __DIR__ . '/../../connection.php';
 
 // Menjalankan query SQL untuk mengambil semua data dari tabel 'users'
 // Data diurutkan berdasarkan kolom 'id_user' secara menurun (DESC)

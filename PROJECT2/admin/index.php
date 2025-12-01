@@ -39,9 +39,6 @@ $pagePath = __DIR__ . '/pages/' . $page . '.php';
 <?php include 'header.php'; ?>
 
 <body>
-     <?php 
-  // Update kecil dari Developer 1 (untuk keperluan Pull Request)
-  ?>
     <!-- Inisialisasi tema (misal dark/light mode) -->
     <script src="assets/static/js/initTheme.js"></script>
 
